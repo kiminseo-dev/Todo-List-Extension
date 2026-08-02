@@ -1,0 +1,556 @@
+body {
+  padding-top: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  font-family: arial;
+  margin-top: 40px;
+  height: 400px;
+  width: 700px;
+}
+
+#output {
+  margin-top: 20px;
+  padding-bottom: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /* spacing between tasks */
+  transition: all 0.3s ease; /* smooth movement of children */
+}
+
+.newDate {
+  max-width: 78px;
+}
+
+.dragging {
+  opacity: 0.3;
+  cursor: grabbing;
+  border: 2px dashed #666;
+}
+
+.taskValue {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  font-weight: bold;
+}
+
+#theme-change-button {
+  position: absolute; /* or fixed if you want it to stay on scroll */
+  top: 20px; /* distance from the top */
+  left: 20px; /* distance from the left */
+  z-index: 100; /* ensures it’s above other elements */
+}
+
+/* Due date */
+.dueToday {
+  border: 1.5px solid #ff4d4d;
+}
+
+.dueTomorrow {
+  border: 1.5px solid #ffbe4d;
+}
+
+.dueOver {
+  border: 1.5px dashed #ff4d4d;
+}
+
+/* Dark Mode */
+.darkBackground {
+  background-color: black;
+}
+
+.darkTitle {
+  font-size: 40px;
+  color: white;
+  margin-bottom: 0;
+}
+
+.darkDescription {
+  margin-top: 0;
+  color: #b3b3b3;
+}
+
+.darkInputCard {
+  background-color: #333333;
+  height: 55px;
+  width: 420px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.darkInputDataCard {
+  margin-left: 7px;
+  display: flex;
+  align-items: center;
+  background-color: #4d4d4d;
+  border-radius: 10px;
+  width: 300px;
+  height: 40px;
+}
+
+.darkTaskInput {
+  background-color: #4d4d4d;
+  border: none;
+  color: white;
+  margin-left: 4px;
+}
+
+.darkTaskInput::placeholder {
+  color: white;
+  font-size: 11px;
+}
+
+.darkTaskInput:focus {
+  outline: none;
+}
+
+.darkDateInput {
+  background-color: #4d4d4d;
+  margin-left: 37px;
+  width: 70px;
+  border: none;
+  color: white;
+  font-size: 11px;
+  max-width: 66px;
+}
+
+.darkDateInput::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.darkDateInput:focus {
+  outline: none;
+}
+
+.darkAddButton {
+  margin: 6px;
+  background-color: white;
+  width: 120px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  color: black;
+}
+
+.darkTaskContainer {
+  background-color: #333333;
+  border-radius: 10px;
+  width: 420px;
+  min-height: 70px;
+  height: auto;
+  position: relative;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.darkDoneBtn {
+  margin-left: 5px;
+  margin-top: -3px;
+  border-radius: 10px;
+  background-color: #333333;
+  color: white;
+  border: none;
+  display: flex;
+  text-align: left;
+}
+
+.darkDoneBtn:hover {
+  text-decoration: line-through;
+  cursor: pointer;
+}
+
+.darkDateValue {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #b3b3b3;
+  margin-left: 10.5px;
+  margin-top: -10px;
+}
+
+.darkEditBtn {
+  border: none;
+  color: #b3b3b3;
+  background-color: #333333;
+  position: absolute;
+  position: static;
+  margin-top: 3px;
+  margin-bottom: 4px;
+  margin-left: 382px;
+}
+
+.darkEditBtn:hover {
+  color: white;
+  cursor: pointer;
+}
+
+.darkEditTextInput {
+  background-color: #333333;
+  border: none;
+  color: white;
+  margin-top: 7px;
+  margin-left: 7px;
+}
+
+.darkEditTextInput:focus {
+  outline: none;
+}
+
+.darkDoneEditTask {
+  border: none;
+  color: #b3b3b3;
+  background-color: #333333;
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+}
+
+.darkDoneEditTask:hover {
+  color: white;
+  cursor: pointer;
+}
+
+.darkNewInputCard {
+  border: 2px solid #4d4d4d;
+  border-radius: 10px;
+  height: 30px;
+  width: 405px;
+  margin: auto;
+  margin-top: 5px;
+}
+
+.darkEditDateInput {
+  background-color: #333333;
+  color: white;
+  border: none;
+  margin: auto, 0, auto, 0;
+  margin-left: 135px;
+}
+
+.darkEditDateInput:focus {
+  outline: none;
+}
+
+.darkEditDateInput::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/*Light mode*/
+.lightBackground {
+  background-color: white;
+}
+
+.lightTitle {
+  font-size: 40px;
+  color: #4d4d4d;
+  margin-bottom: 0;
+}
+
+.lightDescription {
+  margin-top: 0;
+  color: #4d4d4d;
+}
+
+.lightInputCard {
+  background-color: #cccccc;
+  height: 55px;
+  width: 420px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.lightInputDataCard {
+  margin-left: 7px;
+  display: flex;
+  align-items: center;
+  background-color: #b3b3b3;
+  border-radius: 10px;
+  width: 300px;
+  height: 40px;
+}
+
+.lightTaskInput {
+  background-color: #b3b3b3;
+  border: none;
+  color: #333333;
+  margin-left: 4px;
+}
+
+.lightTaskInput::placeholder {
+  color: #333333;
+  font-size: 11px;
+}
+
+.lightTaskInput:focus {
+  outline: none;
+}
+
+.lightDateInput {
+  background-color: #b3b3b3;
+  margin-left: 37px;
+  width: 70px;
+  max-width: 66px;
+  border: none;
+  color: #333333;
+  font-size: 11px;
+}
+
+.lightDateInput::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.lightDateInput:focus {
+  outline: none;
+}
+
+.lightAddButton {
+  margin: 6px;
+  background-color: #4d4d4d;
+  width: 120px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  font-size: 12px;
+  color: white;
+}
+
+.lightTaskContainer {
+  background-color: #cccccc;
+  border-radius: 10px;
+  width: 420px;
+  min-height: 70px;
+  height: auto;
+  position: relative;
+  margin-bottom: 15px;
+  overflow: hidden;
+}
+
+.lightDoneBtn {
+  margin-left: 5px;
+  margin-top: -3px;
+  border-radius: 10px;
+  background-color: #cccccc;
+  color: #4d4d4d;
+  border: none;
+  display: flex;
+  text-align: left;
+}
+
+.lightDoneBtn:hover {
+  text-decoration: line-through;
+  cursor: pointer;
+}
+
+.lightDateValue {
+  margin-top: 5px;
+  font-size: 12px;
+  color: #4d4d4d;
+  margin-left: 10.5px;
+  margin-top: -10px;
+}
+
+.lightEditBtn {
+  border: none;
+  color: #4d4d4d;
+  background-color: #cccccc;
+  position: absolute;
+  position: static;
+  margin-top: 3px;
+  margin-bottom: 4px;
+  margin-left: 382px;
+}
+
+.lightEditBtn:hover {
+  color: rgb(36, 36, 36);
+  cursor: pointer;
+}
+
+.lightEditTextInput {
+  background-color: #cccccc;
+  border: none;
+  color: #4d4d4d;
+  margin-top: 7px;
+  margin-left: 7px;
+}
+
+.lightEditTextInput:focus {
+  outline: none;
+}
+
+.lightDoneEditTask {
+  border: none;
+  color: #4d4d4d;
+  background-color: #cccccc;
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+}
+
+.lightDoneEditTask:hover {
+  color: rgb(36, 36, 36);
+  cursor: pointer;
+}
+
+.lightNewInputCard {
+  border: 2px solid #b3b3b3;
+  border-radius: 10px;
+  height: 30px;
+  width: 405px;
+  margin: auto;
+  margin-top: 5px;
+}
+
+.lightEditDateInput {
+  background-color: #cccccc;
+  color: #4d4d4d;
+  border: none;
+  margin: auto, 0, auto, 0;
+  margin-left: 135px;
+}
+
+.lightEditDateInput:focus {
+  outline: none;
+}
+
+.lightEditDateInput::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+/* Theme Toggle */
+
+/* Theme Toggle */
+.themeToggle {
+  width: 40px;
+  height: 20px;
+  border-radius: 10px;
+  border: none;
+  display: flex;
+  align-items: center;
+  padding: 0;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.darkMode {
+  background-color: #4d4d4d;
+}
+
+.lightMode {
+  background-color: #999999;
+}
+
+.modeCircle {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  transition: margin-left 0.3s ease, background-color 0.3s ease;
+}
+
+.circleLeft {
+  margin-left: 22px;
+  background-color: #333333;
+}
+
+.circleRight {
+  margin-left: 2px;
+  background-color: white;
+}
+
+/* Minimal task add animation */
+.taskContainer {
+  /* Remove margin-bottom */
+  margin-bottom: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  animation: fadeSlideIn 0.35s ease-out forwards;
+}
+
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Smooth theme transitions */
+body {
+  transition: background-color 0.3s ease;
+}
+
+#all {
+  transition: background-color 0.3s ease;
+}
+
+#h1Title,
+#description {
+  transition: color 0.3s ease;
+}
+
+.darkInputCard,
+.lightInputCard,
+.darkInputDataCard,
+.lightInputDataCard,
+.darkTaskInput,
+.lightTaskInput,
+.darkDateInput,
+.lightDateInput,
+.darkAddButton,
+.lightAddButton,
+.darkTaskContainer,
+.lightTaskContainer,
+.darkDoneBtn,
+.lightDoneBtn,
+.darkEditBtn,
+.lightEditBtn,
+.darkDateValue,
+.lightDateValue,
+.darkEditTextInput,
+.lightEditTextInput,
+.darkDoneEditTask,
+.lightDoneEditTask,
+.darkNewInputCard,
+.lightNewInputCard,
+.darkEditDateInput,
+.lightEditDateInput,
+.darkTaskInput::placeholder,
+.lightTaskInput::placeholder {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Prevent text selection on all non-input elements */
+body {
+  user-select: none;
+}
+
+/* Allow text selection only in inputs and task content */
+textarea,
+.newTask {
+  user-select: text;
+}
+
+/* Delete animation keyframe */
+@keyframes deleteTask {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  70% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(30px) scale(0.9);
+    height: 0; /* Collapse element height */
+    margin-bottom: 0; /* Collapse the space below it */
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+}
+
+.deleting {
+  animation: deleteTask 0.5s ease forwards;
+}
